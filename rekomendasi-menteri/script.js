@@ -3,7 +3,8 @@
  * Ganti URL di bawah dengan URL Web App Google Apps Script
  * setelah backend selesai di-deploy.
  */
-const API_URL = "https://script.google.com/macros/s/AKfycbyxkj8pp8mXxu5YSzFIn61kDEkfzeEvjncYda4OHK6HmDlKI1jlGC82Xa88N0kGiKVy/exec";
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbyxkj8pp8mXxu5YSzFIn61kDEkfzeEvjncYda4OHK6HmDlKI1jlGC82Xa88N0kGiKVy/exec";
 
 const MIN_CANDIDATES = 2;
 const MAX_CANDIDATES = 30;
@@ -208,6 +209,10 @@ function getCandidates() {
   }));
 }
 
+function isValidNIM(nim) {
+  return /^\d{2}\/\d+\/PT\/\d+$/.test(nim.trim());
+}
+
 function validateBeforeSubmit(data) {
   if (!data.ministry) {
     return "Silakan pilih kementerian terlebih dahulu.";
@@ -226,6 +231,13 @@ function validateBeforeSubmit(data) {
     return "NIM Menteri dan Wakil Menteri tidak boleh sama.";
   }
 
+  if (
+  !isValidNIM(data.ministerNim) ||
+  !isValidNIM(data.viceNim)
+  ) {
+    return "Format NIM Menteri atau Wakil Menteri tidak valid. Gunakan format XX/XXXXXX/PT/XXXXX.";
+  }
+
   if (data.candidates.length < MIN_CANDIDATES) {
     return "Minimal harus memasukkan dua kandidat.";
   }
@@ -233,6 +245,10 @@ function validateBeforeSubmit(data) {
   const candidateNims = data.candidates.map((candidate) => candidate.nim);
   if (candidateNims.some((nim) => !nim)) {
     return "NIM seluruh kandidat wajib diisi.";
+  }
+
+  if (candidateNims.some((nim) => !isValidNIM(nim))) {
+    return "Format NIM kandidat tidak valid. Gunakan format XX/XXXXXX/PT/XXXXX.";
   }
 
   if (new Set(candidateNims).size !== candidateNims.length) {
