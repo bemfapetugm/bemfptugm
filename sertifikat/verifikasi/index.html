@@ -1,156 +1,194 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Verifikasi keaslian sertifikat resmi BEM Fakultas Peternakan Universitas Gadjah Mada.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Verifikasi keaslian sertifikat resmi BEM Fakultas Peternakan Universitas Gadjah Mada."
+    />
 
     <title>Verifikasi Sertifikat | BEM Fapet UGM</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-<body>
-
+  <body>
     <!-- NAVBAR -->
     <header class="navbar">
-        <div class="nav-container">
-            <a href="/" class="brand">
-                <img src="../../assets/Lambang.svg" alt="Logo BEM Fapet UGM">
-                <div>
-                    <strong>BEM FAPET UGM</strong>
-                    <span>Badan Eksekutif Mahasiswa<br>Fakultas Peternakan Universitas Gadjah Mada</span>
-                </div>
-            </a>
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <img src="../../assets/Lambang.svg" alt="Logo BEM Fapet UGM" />
+          <div>
+            <strong>BEM FAPET UGM</strong>
+            <span
+              >Badan Eksekutif Mahasiswa<br />Fakultas Peternakan Universitas
+              Gadjah Mada</span
+            >
+          </div>
+        </a>
 
-            <a href="/" class="nav-home">Portal SITARA</a>
-        </div>
+        <a href="/" class="nav-home">Portal SITARA</a>
+      </div>
     </header>
 
     <!-- HERO -->
     <section class="hero">
-        <div class="hero-container">
-            <div class="hero-icon">✓</div>
-            <div>
-                <h1>Verifikasi Sertifikat</h1>
-                <p>
-                    Periksa keaslian sertifikat yang diterbitkan oleh
-                    BEM Fakultas Peternakan Universitas Gadjah Mada.
-                </p>
-            </div>
+      <div class="hero-container">
+        <div class="hero-icon">✓</div>
+        <div>
+          <h1>Verifikasi Sertifikat</h1>
+          <p>
+            Periksa keaslian sertifikat yang diterbitkan oleh BEM Fakultas
+            Peternakan Universitas Gadjah Mada.
+          </p>
         </div>
+      </div>
     </section>
 
     <!-- MAIN CONTENT -->
     <main class="container">
+      <!-- LOADING -->
+      <section id="loading" class="state-card">
+        <div class="loader"></div>
+        <h2>Memeriksa Sertifikat</h2>
+        <p>Mohon tunggu, kami sedang mengambil data sertifikat.</p>
+      </section>
 
-        <!-- LOADING -->
-        <section id="loading" class="state-card">
-            <div class="loader"></div>
-            <h2>Memeriksa Sertifikat</h2>
-            <p>Mohon tunggu, kami sedang mengambil data sertifikat.</p>
-        </section>
+      <!-- ERROR -->
+      <section id="error" class="state-card error-state" hidden>
+        <div class="state-icon">!</div>
+        <h2>Sertifikat Tidak Ditemukan</h2>
+        <p id="error-message">Data sertifikat tidak ditemukan dalam sistem.</p>
+      </section>
 
-        <!-- ERROR -->
-        <section id="error" class="state-card error-state" hidden>
-            <div class="state-icon">!</div>
-            <h2>Sertifikat Tidak Ditemukan</h2>
-            <p id="error-message">
-                Data sertifikat tidak ditemukan dalam sistem.
+      <!-- CERTIFICATE -->
+      <div id="certificate-content" hidden>
+        <section class="certificate-card">
+          <div class="status-panel" id="status-panel">
+            <div class="status-icon" id="status-icon">✓</div>
+            <h2 id="status-title">Sertifikat Valid</h2>
+            <p id="status-description">
+              Sertifikat terdaftar dalam sistem verifikasi.
             </p>
+          </div>
+
+          <div class="certificate-information">
+            <h2>Informasi Sertifikat</h2>
+
+            <div class="info-row">
+              <strong>Nama</strong>
+              <span id="nama">-</span>
+            </div>
+
+            <div class="info-row">
+              <strong>Jabatan</strong>
+              <span id="jabatan">-</span>
+            </div>
+
+            <div class="info-row">
+              <strong>Organisasi</strong>
+              <span id="organisasi">-</span>
+            </div>
+
+            <div class="info-row">
+              <strong>Periode</strong>
+              <span id="periode">-</span>
+            </div>
+
+            <div class="info-row">
+              <strong>Nomor Sertifikat</strong>
+              <span id="nomor-sertifikat">-</span>
+            </div>
+
+            <div class="info-row">
+              <strong>Tanggal Terbit</strong>
+              <span id="tanggal-terbit">-</span>
+            </div>
+          </div>
         </section>
 
-        <!-- CERTIFICATE -->
-        <div id="certificate-content" hidden>
+        <!-- PENILAIAN -->
+        <section class="assessment-card">
+          <h2>Rincian Penilaian</h2>
 
-            <section class="certificate-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Indikator Penilaian</th>
+                  <th>Nilai</th>
+                  <th>Predikat</th>
+                </tr>
+              </thead>
 
-                <div class="status-panel" id="status-panel">
-                    <div class="status-icon" id="status-icon">✓</div>
-                    <h2 id="status-title">Sertifikat Valid</h2>
-                    <p id="status-description">
-                        Sertifikat terdaftar dalam sistem verifikasi.
-                    </p>
-                </div>
+              <tbody id="assessment-body"></tbody>
+            </table>
+          </div>
 
-                <div class="certificate-information">
-                    <h2>Informasi Sertifikat</h2>
+          <div id="empty-assessment" hidden>Belum ada rincian penilaian.</div>
+        </section>
 
-                    <div class="info-row">
-                        <strong>Nama</strong>
-                        <span id="nama">-</span>
-                    </div>
+        <!-- SK PENYETARAAN -->
+        <section class="pedoman-card">
+          <div class="pedoman-heading">
+            <div class="pedoman-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 7v14" />
+                <path
+                  d="M3 18V5a2 2 0 0 1 2-2h4a3 3 0 0 1 3 3 3 3 0 0 1 3-3h4a2 2 0 0 1 2 2v13"
+                />
+                <path
+                  d="M3 18a2 2 0 0 1 2-2h4a3 3 0 0 1 3 3 3 3 0 0 1 3-3h4a2 2 0 0 1 2 2"
+                />
+              </svg>
+            </div>
 
-                    <div class="info-row">
-                        <strong>Jabatan</strong>
-                        <span id="jabatan">-</span>
-                    </div>
+            <div>
+              <h2>Informasi Penyetaraan Pengalaman</h2>
+              <p>
+                Dokumen resmi tentang hierarki jabatan, penyetaraan nomenklatur departemen dan kementerian, 
+                serta bidang fungsi organisasi BEM FAPET UGM.
+              </p>
+            </div>
+          </div>
 
-                    <div class="info-row">
-                        <strong>Organisasi</strong>
-                        <span id="organisasi">-</span>
-                    </div>
-
-                    <div class="info-row">
-                        <strong>Periode</strong>
-                        <span id="periode">-</span>
-                    </div>
-
-                    <div class="info-row">
-                        <strong>Nomor Sertifikat</strong>
-                        <span id="nomor-sertifikat">-</span>
-                    </div>
-
-                    <div class="info-row">
-                        <strong>Tanggal Terbit</strong>
-                        <span id="tanggal-terbit">-</span>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- PENILAIAN -->
-            <section class="assessment-card">
-                <h2>Rincian Penilaian</h2>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Indikator Penilaian</th>
-                                <th>Nilai</th>
-                                <th>Predikat</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="assessment-body">
-                        </tbody>
-                    </table>
-                </div>
-
-                <div id="empty-assessment" hidden>
-                    Belum ada rincian penilaian.
-                </div>
-            </section>
-
-        </div>
-
+          <a
+            href="LINK_PDF_SK_KAMU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pedoman"
+          >
+            <i class="fas fa-file-pdf"></i>
+            Lihat SK Penyetaraan Pengalaman
+            <i class="fas fa-external-link-alt"></i>
+          </a>
+        </section>
+      </div>
     </main>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <p>
-            © 2026 BEM Fakultas Peternakan UGM.
-            Seluruh hak cipta dilindungi.
-        </p>
+      <p>© 2026 BEM Fakultas Peternakan UGM. Seluruh hak cipta dilindungi.</p>
     </footer>
 
     <script src="script.js"></script>
-
-</body>
+  </body>
 </html>
