@@ -162,7 +162,7 @@ loginForm.addEventListener("submit", async function (event) {
   const kode = document.getElementById("accessCode").value.trim();
 
   if (!kode) {
-    showMessage(loginMessage, "Masukkan kode akses.", "error");
+    showMessage(loginMessage, "Masukkan Nomor Induk Mahasiswa.", "error");
     return;
   }
 
@@ -457,6 +457,68 @@ document.getElementById("logoutButton").addEventListener("click", function () {
 
   showSection(loginSection);
 });
+
+
+/**
+ * Fitur lihat/sembunyikan kode akses.
+ * Nilai input tetap sama sehingga proses login tidak berubah.
+ */
+const accessCodeInput = document.getElementById("accessCode");
+const accessInputWrap = document.querySelector(".access-input-wrap");
+
+if (accessCodeInput && accessInputWrap) {
+  const togglePasswordButton = document.createElement("button");
+  togglePasswordButton.type = "button";
+  togglePasswordButton.className = "toggle-password";
+  togglePasswordButton.setAttribute("aria-label", "Lihat kode akses");
+  togglePasswordButton.setAttribute("aria-pressed", "false");
+  togglePasswordButton.title = "Lihat kode akses";
+
+  const eyeOpenIcon = `
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+  `;
+
+  const eyeClosedIcon = `
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="m3 3 18 18"></path>
+      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+      <path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-4 4.8"></path>
+      <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.1 0 2.1-.2 3-.5"></path>
+    </svg>
+  `;
+
+  togglePasswordButton.innerHTML = eyeOpenIcon;
+  accessInputWrap.appendChild(togglePasswordButton);
+
+  togglePasswordButton.addEventListener("click", function () {
+    const willShow = accessCodeInput.type === "password";
+
+    accessCodeInput.type = willShow ? "text" : "password";
+    togglePasswordButton.innerHTML = willShow ? eyeClosedIcon : eyeOpenIcon;
+    togglePasswordButton.setAttribute("aria-pressed", String(willShow));
+    togglePasswordButton.setAttribute(
+      "aria-label",
+      willShow ? "Sembunyikan kode akses" : "Lihat kode akses"
+    );
+    togglePasswordButton.title = willShow
+      ? "Sembunyikan kode akses"
+      : "Lihat kode akses";
+
+    accessCodeInput.focus();
+  });
+
+  // Kembalikan ke mode tersembunyi setelah login dikirim.
+  loginForm.addEventListener("submit", function () {
+    accessCodeInput.type = "password";
+    togglePasswordButton.innerHTML = eyeOpenIcon;
+    togglePasswordButton.setAttribute("aria-pressed", "false");
+    togglePasswordButton.setAttribute("aria-label", "Lihat kode akses");
+    togglePasswordButton.title = "Lihat kode akses";
+  });
+}
 
 // Inisialisasi
 renderIndicators();

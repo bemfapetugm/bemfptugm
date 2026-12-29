@@ -1218,3 +1218,77 @@ button:disabled {
     }
 }
 
+
+/* =====================================
+   TOMBOL LIHAT / SEMBUNYIKAN KODE AKSES
+===================================== */
+
+.access-input-wrap {
+  position: relative;
+}
+
+.access-input-wrap input {
+  padding-right: 54px;
+}
+
+.form-card .toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  z-index: 4;
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #748094;
+  box-shadow: none;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.form-card .toggle-password:hover {
+  background: #edf5ff;
+  color: #0753a5;
+  transform: translateY(-50%);
+}
+
+.form-card .toggle-password:focus-visible {
+  outline: 2px solid #328cda;
+  outline-offset: 2px;
+}
+
+.form-card .toggle-password svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 480px) {
+  .form-card .toggle-password {
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+  }
+
+  .form-card .toggle-password svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .access-input-wrap input {
+    padding-right: 48px;
+  }
+}
