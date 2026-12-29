@@ -1292,3 +1292,74 @@ button:disabled {
     padding-right: 48px;
   }
 }
+
+
+/* =====================================
+   EFEK CAHAYA MENGIKUTI GERAKAN CURSOR
+   ===================================== */
+.login-shell {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+}
+
+.login-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--spotlight-x) var(--spotlight-y),
+    rgba(145, 215, 255, 0.30),
+    rgba(91, 177, 255, 0.12) 35%,
+    transparent 72%
+  );
+  transition: opacity 280ms ease;
+}
+
+.login-shell.is-spotlight-active::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-shell::before {
+    transition: none;
+  }
+}
+
+
+/* =====================================
+   POP-UP HIMBAUAN EVALUASI
+   ===================================== */
+.notice-overlay {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+  padding: 20px; background: rgba(7, 24, 47, .58); backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px); opacity: 1; visibility: visible;
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+.notice-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.notice-card {
+  position: relative; width: min(100%, 510px); padding: 32px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.75); border-radius: 22px; background: #fff;
+  box-shadow: 0 24px 70px rgba(0,20,48,.25); transform: translateY(0) scale(1);
+  transition: transform 260ms ease;
+}
+.notice-overlay.is-hidden .notice-card { transform: translateY(12px) scale(.98); }
+
+.notice-close {
+  position: absolute; top: 15px; right: 17px; width: 34px; height: 34px; display: grid;
+  place-items: center; border: 0; border-radius: 50%; background: #f0f4f8; color: #526174;
+  font-size: 21px; line-height: 1; cursor: pointer;
+}
+.notice-close:hover { background: #e3ebf4; }
+.notice-title { margin: 2px 38px 18px 0; color: #123d70; font-size: clamp(21px,4vw,25px); font-weight: 800; line-height: 1.3; }
+.notice-card p { margin: 0 0 14px; color: #435166; font-size: 14px; line-height: 1.75; }
+.notice-deadline { margin-top: 20px; padding: 15px 17px; border: 1px solid #d8e9fa; border-radius: 13px; background: #f1f7fd; }
+.notice-deadline strong { display: block; margin-bottom: 5px; color: #47627f; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.notice-deadline span { color: #0753a5; font-size: 15px; font-weight: 800; line-height: 1.5; }
+.notice-progress { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; overflow: hidden; background: #e8eef5; }
+.notice-progress::after { content: ""; display: block; width: 100%; height: 100%; background: #2785d5; transform-origin: left; animation: notice-countdown 7s linear forwards; }
+@keyframes notice-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (max-width: 480px) { .notice-card { padding: 27px 22px 25px; border-radius: 18px; } .notice-card p { font-size: 13px; } .notice-deadline span { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .notice-overlay,.notice-card { transition: none; } .notice-progress::after { animation: none; } }

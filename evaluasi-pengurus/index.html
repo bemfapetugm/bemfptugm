@@ -12,9 +12,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="../assets/Lambang Biru.svg">
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- POP-UP HIMBAUAN: tampil otomatis selama 5 detik -->
+    <div id="noticeOverlay" class="notice-overlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+      <div class="notice-card">
+        <button type="button" id="noticeClose" class="notice-close" aria-label="Tutup himbauan">&times;</button>
+        <h2 id="noticeTitle" class="notice-title">📢 HIMBAUAN PENTING!</h2>
+        <p>Hasil penilaian akan menjadi acuan dalam menentukan nilai kompetensi masing-masing pengurus yang dicantumkan pada sertifikat.</p>
+        <p>Seluruh pengurus diwajibkan melengkapi seluruh penilaian. Pengurus yang tidak menyelesaikan penilaian hingga batas waktu yang ditentukan <strong>tidak akan mendapatkan sertifikat</strong>.</p>
+        <div class="notice-deadline">
+          <strong>Batas akhir pengisian</strong>
+          <span>Senin, 4 Januari 2027, pukul 23.59 WIB.</span>
+        </div>
+        <div class="notice-progress" aria-hidden="true"></div>
+      </div>
+    </div>
     <main class="app-container">
       <!-- LOGIN SECTION -->
       <section id="loginSection" class="login-section">

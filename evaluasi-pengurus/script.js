@@ -524,3 +524,47 @@ if (accessCodeInput && accessInputWrap) {
 renderIndicators();
 showSection(loginSection);
 
+
+
+/* =====================================
+   EFEK SPOTLIGHT MENGIKUTI CURSOR
+   Hanya memengaruhi panel login utama.
+   ===================================== */
+const loginShell = document.querySelector(".login-shell");
+
+if (loginShell) {
+  loginShell.addEventListener("pointermove", function (event) {
+    // Abaikan sentuhan layar; efek ini ditujukan untuk cursor mouse/pen.
+    if (event.pointerType === "touch") return;
+
+    const rect = loginShell.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    loginShell.style.setProperty("--spotlight-x", `${x}px`);
+    loginShell.style.setProperty("--spotlight-y", `${y}px`);
+    loginShell.classList.add("is-spotlight-active");
+  });
+
+  loginShell.addEventListener("pointerleave", function () {
+    loginShell.classList.remove("is-spotlight-active");
+  });
+}
+
+
+/* =====================================
+   POP-UP HIMBAUAN EVALUASI
+   Menutup otomatis setelah 5 detik.
+   ===================================== */
+(function initEvaluationNotice() {
+  const noticeOverlay = document.getElementById("noticeOverlay");
+  const noticeClose = document.getElementById("noticeClose");
+  if (!noticeOverlay) return;
+  function closeNotice() {
+    noticeOverlay.classList.add("is-hidden");
+    window.setTimeout(() => noticeOverlay.setAttribute("aria-hidden", "true"), 280);
+  }
+  if (noticeClose) noticeClose.addEventListener("click", closeNotice);
+  noticeOverlay.addEventListener("click", event => { if (event.target === noticeOverlay) closeNotice(); });
+  window.setTimeout(closeNotice, 7000);
+})();
